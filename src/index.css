@@ -135,3 +135,12 @@ body {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* No iPhone, campo com letra menor que 16px faz o Safari dar zoom ao tocar,
+   e aí a tela anda para os lados. Vale para todos os campos do app
+   (!important vence as regras de cada tela, ex.: .login-form input 15px). */
+input,
+select,
+textarea {
+  font-size: 16px !important;
+}
