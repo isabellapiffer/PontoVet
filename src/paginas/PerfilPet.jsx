@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { IoChevronDown, IoChevronUp, IoPaw, IoPencil } from "react-icons/io5";
+import { IoChevronDown, IoChevronForward, IoChevronUp, IoPaw, IoPencil } from "react-icons/io5";
 import BotaoVoltar from "../componentes/BotaoVoltar.jsx";
 import FormularioPet, { textoCastrado } from "../componentes/FormularioPet.jsx";
 import {
@@ -9,7 +9,8 @@ import {
   fimDaMedicacao,
 } from "../componentes/Medicacoes.jsx";
 import { resumoPrevencao } from "../componentes/Prevencoes.jsx";
-import { textoPeso } from "../peso.js";
+import { textoPeso, pesosEmOrdem, diferencaPeso, textoDiferenca } from "../peso.js";
+import PesoDoPet from "../componentes/PesoDoPet.jsx";
 import { resumoTeste, textoDoenca } from "../componentes/HistoricoClinico.jsx";
 import Lembretes from "../componentes/Lembretes.jsx";
 import Carteirinha from "../componentes/Carteirinha.jsx";
@@ -95,6 +96,8 @@ export default function PerfilPet() {
   const [historicoAberto, setHistoricoAberto] = useState(false);
   // Compromissos do pet de hoje em diante (consultas, exames, vacinas agendadas...)
   const [compromissos, setCompromissos] = useState([]);
+  // Tela do peso (gráfico e pesagens), aberta ao tocar na linha "Peso"
+  const [vendoPeso, setVendoPeso] = useState(false);
 
   // Se der erro, o destaque "Próximos" só fica sem os compromissos
   async function carregarCompromissos(tutorId) {
@@ -145,12 +148,18 @@ export default function PerfilPet() {
     iniciar();
   }, [id]);
 
-  // Ao abrir ou fechar o formulário, volta para o topo da tela
+  // Ao abrir ou fechar o formulário ou a tela do peso, volta para o topo da tela
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [editando]);
+  }, [editando, vendoPeso]);
 
   function voltar() {
+    // Na tela do peso: a seta volta para o perfil
+    if (vendoPeso) {
+      setVendoPeso(false);
+      return;
+    }
+
     // Alterando os dados: a seta só fecha o formulário, sem salvar
     if (editando) {
       setEditando(null);
@@ -183,13 +192,22 @@ export default function PerfilPet() {
   const emUso = pet ? medicacoesEmUso(pet) : [];
   const proximos = pet ? proximosDoPet(pet, compromissos) : [];
 
+  // "da Luna" / "do Thor" / "de Bidu" (sem sexo informado)
+  const doPet = pet ? `${pet.sexo === "Macho" ? "do" : pet.sexo === "Fêmea" ? "da" : "de"} ${pet.nome}` : "";
+
+  // Linha "Peso": quanto mudou desde a pesagem anterior (ex.: "▲ 600 g")
+  const pesosDoPet = pet ? pesosEmOrdem(pet.pesos) : [];
+  const ultimaDiferenca = diferencaPeso(pesosDoPet[pesosDoPet.length - 1], pesosDoPet[pesosDoPet.length - 2]);
+
+  let titulo = pet ? pet.nome : "Pet";
+  if (editando) titulo = "Alterar dados";
+  else if (vendoPeso) titulo = `Peso ${doPet}`;
+
   return (
     <div className="perfil-pet">
       <header className="topo-com-voltar">
         <BotaoVoltar aoClicar={voltar} />
-        <h1 className="perfil-pet-titulo">
-          {editando ? "Alterar dados" : pet ? pet.nome : "Pet"}
-        </h1>
+        <h1 className="perfil-pet-titulo">{titulo}</h1>
       </header>
 
       {erro && <p className="perfil-pet-erro">{erro}</p>}
@@ -206,7 +224,16 @@ export default function PerfilPet() {
         />
       )}
 
-      {pet && !editando && (
+      {pet && vendoPeso && !editando && (
+        <PesoDoPet
+          pet={pet}
+          tutorId={usuarioId}
+          nomePet={doPet}
+          aoAtualizar={() => carregarPet(usuarioId)}
+        />
+      )}
+
+      {pet && !editando && !vendoPeso && (
         <>
           <section className="perfil-pet-card">
             <button
@@ -251,7 +278,24 @@ export default function PerfilPet() {
                 </div>
                 <div>
                   <dt>Peso</dt>
-                  <dd>{textoPeso(pet.pesos)}</dd>
+                  <dd>
+                    <button
+                      type="button"
+                      className="peso-abrir"
+                      aria-label={`Ver o peso ${doPet}`}
+                      onClick={() => setVendoPeso(true)}
+                    >
+                      {ultimaDiferenca !== null && (
+                        <span
+                          className={`peso-chip ${ultimaDiferenca > 0 ? "peso-sobe" : ultimaDiferenca < 0 ? "peso-desce" : ""}`}
+                        >
+                          {textoDiferenca(ultimaDiferenca)}
+                        </span>
+                      )}
+                      {textoPeso(pet.pesos)}
+                      <IoChevronForward />
+                    </button>
+                  </dd>
                 </div>
               </dl>
             </div>

@@ -1,0 +1,437 @@
+/* Tela do peso do pet (gráfico, lista de pesagens e gaveta "Novo peso").
+   Só usa as variáveis de cor do index.css, para funcionar no tema escuro. */
+.peso-tela {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Verde quando o peso subiu, laranja quando desceu (perder peso pode ser bom
+   ou ruim, então nada de vermelho) */
+.peso-sobe {
+  color: var(--sucesso);
+}
+
+.peso-desce {
+  color: var(--peso-desce);
+}
+
+/* Peso atual em destaque */
+.peso-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.peso-resumo-rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.peso-resumo-valor {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.peso-resumo-valor small {
+  margin-left: 4px;
+  font-size: 16px;
+  color: var(--texto-2);
+}
+
+.peso-resumo-variacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.peso-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--superficie-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.peso-chip:not(.peso-sobe):not(.peso-desce) {
+  color: var(--texto-2);
+}
+
+.peso-vazio,
+.peso-grafico-vazio {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.peso-grafico-vazio {
+  padding: 20px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--superficie);
+  text-align: center;
+}
+
+/* 3 meses | 6 meses | 1 ano | Tudo */
+.peso-periodos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--superficie-2);
+}
+
+.peso-periodos button {
+  min-height: 36px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+.peso-periodos button[aria-pressed="true"] {
+  background: var(--fundo);
+  color: var(--titulo);
+  box-shadow: 0 1px 3px rgba(42, 31, 61, 0.15);
+}
+
+/* Gráfico */
+.peso-grafico {
+  position: relative;
+  padding: 10px 6px 4px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--superficie);
+}
+
+.peso-grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none; /* arrastar o dedo no gráfico não rola a tela */
+}
+
+.peso-grafico-grade {
+  stroke: var(--linha);
+  stroke-width: 1;
+}
+
+.peso-grafico-texto {
+  fill: var(--texto-2);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.peso-grafico-linha {
+  fill: none;
+  stroke: var(--roxo);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.peso-grafico-mira {
+  stroke: var(--texto-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.peso-grafico-ponto {
+  fill: var(--superficie);
+  stroke: var(--roxo);
+  stroke-width: 2;
+}
+
+.peso-grafico-ponto-atual {
+  fill: var(--roxo);
+}
+
+/* Balão com o peso do ponto tocado */
+.peso-grafico-dica {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: var(--texto);
+  color: var(--fundo);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.peso-grafico-dica small {
+  display: block;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* Lista de pesagens */
+.peso-lista-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.peso-lista-titulo {
+  margin: 0;
+  font-size: 17px;
+  color: var(--texto);
+}
+
+.peso-lista-topo span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.peso-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.peso-lista li + li {
+  border-top: 1px solid var(--borda);
+}
+
+.peso-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  padding: 11px 14px;
+  border: none;
+  background: var(--fundo);
+  font-family: inherit;
+  text-align: left;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.peso-item:hover,
+.peso-item[aria-expanded="true"] {
+  background: var(--superficie);
+}
+
+.peso-item strong {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.peso-item-diferenca,
+.peso-item-quem {
+  text-align: right;
+  font-size: 12px;
+}
+
+.peso-item-diferenca {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.peso-item-diferenca:not(.peso-sobe):not(.peso-desce),
+.peso-item-data,
+.peso-item-quem {
+  color: var(--texto-2);
+}
+
+.peso-item-data {
+  font-size: 12px;
+}
+
+.peso-apagar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border: none;
+  border-top: 1px dashed var(--borda);
+  background: var(--superficie);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--erro);
+  cursor: pointer;
+}
+
+.peso-aviso {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--fundo-escuro);
+  color: var(--sobre-roxo);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* "+ Registrar novo peso" fica preso em cima da barra de baixo */
+.peso-rodape {
+  position: sticky;
+  bottom: 84px;
+  z-index: 5;
+}
+
+.peso-botao {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: var(--roxo);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sobre-roxo);
+  cursor: pointer;
+}
+
+.peso-botao:hover {
+  background: var(--roxo-hover);
+}
+
+.peso-botao:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Gaveta "Novo peso" (sobe de baixo, como as gavetas da Agenda) */
+.peso-gaveta-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(42, 31, 61, 0.45);
+}
+
+.peso-gaveta {
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 20px 28px;
+  border-radius: 24px 24px 0 0;
+  background: var(--fundo);
+}
+
+.peso-gaveta-alca {
+  align-self: center;
+  width: 40px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--borda);
+}
+
+.peso-gaveta-titulo {
+  margin: 0;
+  font-size: 20px;
+  color: var(--texto);
+}
+
+.peso-gaveta-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.peso-gaveta-rotulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--titulo);
+}
+
+.peso-gaveta-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Campo do peso e campo da data (CampoData), com a mesma caixa */
+.peso-gaveta-numero,
+.peso-gaveta .campo-data input {
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--borda-lilas);
+  border-radius: 12px;
+  background: var(--fundo);
+  font-family: inherit;
+  font-size: 16px; /* 16px: o iPhone não dá zoom ao tocar no campo */
+  color: var(--texto);
+}
+
+.peso-gaveta-numero {
+  width: 100px;
+}
+
+.peso-gaveta-numero:focus,
+.peso-gaveta .campo-data input:focus {
+  outline: none;
+  border-color: var(--roxo);
+}
+
+/* kg / g: só a largura necessária, e não a linha toda */
+.peso-gaveta-linha .lista-opcoes {
+  flex: 0 0 100px;
+}
+
+.peso-gaveta-numero.campo-invalido {
+  border-color: var(--erro);
+}
+
+.peso-erro {
+  color: var(--erro);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.peso-cancelar {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+/* Na linha "Peso" do perfil do pet: o botão que abre esta tela */
+.peso-abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.peso-abrir svg {
+  color: var(--texto-2);
+}
