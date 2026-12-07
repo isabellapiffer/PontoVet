@@ -2,9 +2,20 @@
 
 > 🚧 **Em desenvolvimento.** Esta é a primeira versão, ainda incompleta. Algumas telas já aparecem, mas os botões ainda não funcionam.
 
-O PontoVet é um app para o **tutor** guardar o histórico de saúde dos seus animais em um só lugar: vacinas, remédios, exames e compromissos.
+O PontoVet é uma aplicação web para o **tutor** guardar o histórico de saúde dos seus animais em um só lugar: vacinas, remédios, exames e compromissos.
 
 Nas próximas versões, veterinários e clínicas também vão usar o app, e o tutor poderá agendar consultas por ele.
+
+## 📱 Telas
+
+<p>
+  <img src="docs/prints/inicio.png" alt="Tela inicial com pets e próximos agendamentos" width="23%">
+  <img src="docs/prints/agenda.png" alt="Agenda semanal com consulta e exame" width="23%">
+  <img src="docs/prints/buscar.png" alt="Busca de veterinários por cidade" width="23%">
+  <img src="docs/prints/perfil-do-pet.png" alt="Perfil do pet com histórico clínico" width="23%">
+</p>
+
+Os prints usam dados de demonstração (tutora e pet fictícios).
 
 ## ✅ O que já funciona
 
