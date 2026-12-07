@@ -5,6 +5,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   requisitosSenha,
   validarSenha,
+  validarEmail,
   formatarCpf,
   formatarCnpj,
   formatarTelefone,
@@ -149,6 +150,26 @@ describe("Senha", () => {
     expect(requisitos).toHaveLength(4);
     expect(requisitos.map((r) => r.ok)).toEqual([false, false, false, false]);
     expect(requisitos[0].texto).toBe("Mínimo 8 caracteres");
+  });
+});
+
+describe("E-mail", () => {
+  it("e-mail de qualquer provedor passa", () => {
+    expect(validarEmail("ana@teste.com")).toBe(true);
+    expect(validarEmail("ana.souza@clinica.vet.br")).toBe(true);
+  });
+
+  it("espaço antes ou depois não atrapalha", () => {
+    expect(validarEmail(" ana@teste.com ")).toBe(true);
+  });
+
+  it("sem @, sem domínio, sem ponto ou com espaço no meio: inválido", () => {
+    expect(validarEmail("oi")).toBe(false);
+    expect(validarEmail("ana@")).toBe(false);
+    expect(validarEmail("@teste.com")).toBe(false);
+    expect(validarEmail("ana@teste")).toBe(false);
+    expect(validarEmail("ana souza@teste.com")).toBe(false);
+    expect(validarEmail("")).toBe(false);
   });
 });
 

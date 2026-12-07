@@ -91,8 +91,13 @@ test("criar conta com e-mail que já tem conta: avisa e não diz 'Conta criada'"
   await preencherFormulario(page);
   await page.getByRole("button", { name: "Criar conta" }).click();
 
-  await expect(page.getByText("Já existe uma conta com este e-mail")).toBeVisible();
+  await expect(page.getByText("E-mail já cadastrado.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Conta criada!" })).toHaveCount(0);
+
+  // "Entrar" volta para o login com o e-mail já preenchido
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await expect(page.getByPlaceholder("Sua senha")).toBeVisible();
+  await expect(page.getByPlaceholder("seuemail@exemplo.com")).toHaveValue("bia@teste.com");
 });
 
 test("criar conta: ao sair do campo E-mail, avisa se o e-mail já tem conta", async ({ page }) => {
@@ -107,7 +112,7 @@ test("criar conta: ao sair do campo E-mail, avisa se o e-mail já tem conta", as
   await campoEmail.fill("bia@teste.com");
   await campoEmail.blur();
 
-  const aviso = page.getByText("Já existe uma conta com este e-mail");
+  const aviso = page.getByText("E-mail já cadastrado.");
   await expect(aviso).toBeVisible();
   expect(emailPerguntado).toBe("bia@teste.com");
   // O aviso fica logo abaixo do campo E-mail, antes da Senha
@@ -181,4 +186,15 @@ test("completar cadastro sem dados guardados (Google): vai direto para os dados"
 
   await expect(page.getByPlaceholder("000.000.000-00")).toBeVisible();
   await expect(page.getByRole("button", { name: "Sou tutor" })).toHaveCount(0);
+});
+
+test("criar conta: e-mail sem @ mostra aviso e não cria a conta", async ({ page }) => {
+  const enviado = await abrirCriarConta(page, {});
+
+  await page.getByPlaceholder("seuemail@exemplo.com").fill("oi");
+  await preencherFormulario(page);
+  await page.getByRole("button", { name: "Criar conta" }).click();
+
+  await expect(page.getByText("E-mail inválido. Confira se digitou certo.")).toBeVisible();
+  expect(enviado.signup).toBeNull();
 });

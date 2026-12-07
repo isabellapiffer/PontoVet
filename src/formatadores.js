@@ -11,6 +11,11 @@ export function validarSenha(valor) {
   return requisitosSenha(valor).every((requisito) => requisito.ok);
 }
 
+// Formato de e-mail: algo@algo.algo, sem espaço no meio. Ex.: "oi" -> false
+export function validarEmail(valor) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor.trim());
+}
+
 export function formatarCpf(valor) {
   return valor
     .replace(/\D/g, "")

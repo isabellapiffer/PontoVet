@@ -6,6 +6,10 @@ import { usarSupabaseFalso, sessaoFalsa, TUTORA, DADOS_ANA } from "./supabaseFal
 
 test("recuperar senha: e-mail, código e senha nova", async ({ page }) => {
   await usarSupabaseFalso(page, DADOS_ANA, { logada: false });
+  // A Ana tem conta: o e-mail existe
+  await page.route("http://supabase-falso.test/rest/v1/rpc/email_existe", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: "true" })
+  );
 
   const enviado = { recover: null, verify: null, senha: null };
   await page.route("http://supabase-falso.test/auth/v1/recover**", (route) => {
@@ -42,6 +46,10 @@ test("recuperar senha: e-mail, código e senha nova", async ({ page }) => {
 
 test("recuperar senha: código errado mostra aviso e não troca a senha", async ({ page }) => {
   await usarSupabaseFalso(page, {}, { logada: false });
+  // A Ana tem conta: o e-mail existe
+  await page.route("http://supabase-falso.test/rest/v1/rpc/email_existe", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: "true" })
+  );
   await page.route("http://supabase-falso.test/auth/v1/recover**", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: "{}" })
   );

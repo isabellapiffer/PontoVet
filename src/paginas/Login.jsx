@@ -10,6 +10,7 @@ import { ufs } from "../endereco.js";
 import {
   requisitosSenha,
   validarSenha,
+  validarEmail,
   formatarCpf,
   formatarCnpj,
   formatarTelefone,
@@ -21,8 +22,9 @@ import {
 import "./Mural.jsx/mural.css";
 import "./login.css";
 
-const AVISO_EMAIL_JA_CADASTRADO =
-  "Já existe uma conta com este e-mail. Volte e entre por ela. Se você criou a conta pelo Google, use Entrar com Google.";
+const AVISO_EMAIL_INVALIDO = "E-mail inválido. Confira se digitou certo.";
+
+const AVISO_EMAIL_JA_CADASTRADO = "E-mail já cadastrado.";
 
 export default function Login() {
   const [passo, setPasso] = useState("entrar");
@@ -39,6 +41,8 @@ export default function Login() {
   const [mostrarNovaSenha, setMostrarNovaSenha] = useState(false);
   const [confirmarNovaSenha, setConfirmarNovaSenha] = useState("");
   const [erroRecuperar, setErroRecuperar] = useState("");
+  // true quando o e-mail digitado no Recuperar senha não tem conta
+  const [semCadastro, setSemCadastro] = useState(false);
 
   const [email, setEmail] = useState("");
   const [emailExiste, setEmailExiste] = useState(false);
@@ -174,13 +178,41 @@ export default function Login() {
     if (passo === "formTutor") setPasso("entrar");
     if (passo === "confirmeEmail") setPasso("entrar");
     setErroRecuperar("");
+    setSemCadastro(false);
     if (passo === "recuperar") setPasso("entrar");
     if (passo === "codigo") setPasso("recuperar");
     if (passo === "formProfissional") setPasso("tipoProfissional");
   }
 
+  // "E-mail já cadastrado." + botão Entrar, que volta ao login com o e-mail preenchido
+  function avisoJaCadastrado(emailDigitado) {
+    return (
+      <>
+        <span className="aviso-cpf">{AVISO_EMAIL_JA_CADASTRADO}</span>
+        <button
+          className="botao-criar-conta"
+          onClick={() => {
+            setEmailEntrar(emailDigitado);
+            setTentouEnviar(false);
+            setTentouEnviarProf(false);
+            setErroCadastro("");
+            setErroCadastroProf("");
+            setPasso("entrar");
+          }}
+        >
+          Entrar
+        </button>
+      </>
+    );
+  }
+
   async function entrar() {
     setErroEntrar("");
+
+    if (!validarEmail(emailEntrar)) {
+      setErroEntrar(AVISO_EMAIL_INVALIDO);
+      return;
+    }
 
     const { error } = await supabase.auth.signInWithPassword({
       email: emailEntrar,
@@ -207,12 +239,30 @@ export default function Login() {
     if (enviando) return;
     setErroRecuperar("");
 
+    setSemCadastro(false);
+
     if (!emailRecuperar) {
       setErroRecuperar("Digite o seu e-mail.");
       return;
     }
 
+    if (!validarEmail(emailRecuperar)) {
+      setErroRecuperar(AVISO_EMAIL_INVALIDO);
+      return;
+    }
+
     setEnviando(true);
+
+    // E-mail sem conta: avisa e oferece o "Criar conta", sem mandar código
+    const { data: existe } = await supabase.rpc("email_existe", {
+      email_busca: emailRecuperar,
+    });
+    if (existe === false) {
+      setEnviando(false);
+      setSemCadastro(true);
+      return;
+    }
+
     const { error } = await supabase.auth.resetPasswordForEmail(emailRecuperar);
     setEnviando(false);
 
@@ -313,6 +363,11 @@ export default function Login() {
 
     if (vaziosTutor.length > 0) {
       setErroCadastro("Preencha os campos em vermelho.");
+      return;
+    }
+
+    if (!validarEmail(email)) {
+      setErroCadastro(AVISO_EMAIL_INVALIDO);
       return;
     }
 
@@ -423,6 +478,11 @@ export default function Login() {
 
     if (vaziosProf.length > 0) {
       setErroCadastroProf("Preencha os campos em vermelho.");
+      return;
+    }
+
+    if (!validarEmail(emailProf)) {
+      setErroCadastroProf(AVISO_EMAIL_INVALIDO);
       return;
     }
 
@@ -614,11 +674,30 @@ export default function Login() {
               type="email"
               placeholder="seuemail@exemplo.com"
               value={emailRecuperar}
-              onChange={(e) => setEmailRecuperar(e.target.value)}
+              onChange={(e) => {
+                setEmailRecuperar(e.target.value);
+                setSemCadastro(false);
+              }}
             />
           </label>
 
           {erroRecuperar && <span className="aviso-cpf">{erroRecuperar}</span>}
+
+          {semCadastro && (
+            <>
+              <span className="aviso-cpf">E-mail não cadastrado.</span>
+              <button
+                className="botao-criar-conta"
+                onClick={() => {
+                  setEmail(emailRecuperar);
+                  setSemCadastro(false);
+                  setPasso("formTutor");
+                }}
+              >
+                Criar conta
+              </button>
+            </>
+          )}
 
           <button
             className="botao-login"
@@ -777,7 +856,7 @@ export default function Login() {
               className={emailExiste ? "campo-invalido" : bordaTutor("email")}
             />
             {emailExiste && (
-              <span className="aviso-cpf">{AVISO_EMAIL_JA_CADASTRADO}</span>
+              avisoJaCadastrado(email)
             )}
           </label>
 
@@ -943,7 +1022,12 @@ export default function Login() {
             borda={bordaTutor}
           />
 
-          {erroCadastro && <span className="aviso-cpf">{erroCadastro}</span>}
+          {/* Com o aviso já embaixo do campo E-mail, aqui fica só a frase */}
+          {erroCadastro === AVISO_EMAIL_JA_CADASTRADO && !emailExiste ? (
+            avisoJaCadastrado(email)
+          ) : (
+            erroCadastro && <span className="aviso-cpf">{erroCadastro}</span>
+          )}
 
           <button
             className="botao-login"
@@ -1355,8 +1439,12 @@ export default function Login() {
             campoCep="cepProf"
           />
 
-          {erroCadastroProf && (
-            <span className="aviso-cpf">{erroCadastroProf}</span>
+          {erroCadastroProf === AVISO_EMAIL_JA_CADASTRADO ? (
+            avisoJaCadastrado(emailProf)
+          ) : (
+            erroCadastroProf && (
+              <span className="aviso-cpf">{erroCadastroProf}</span>
+            )
           )}
 
           <button
