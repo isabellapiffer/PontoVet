@@ -14,12 +14,12 @@
 
 .nao-encontrada-icone {
   font-size: 40px;
-  color: #B77EFF;
+  color: var(--roxo-claro);
 }
 
 .nao-encontrada-titulo {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }

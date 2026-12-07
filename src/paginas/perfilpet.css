@@ -5,19 +5,19 @@
   flex-direction: column;
   gap: 24px;
   padding: 24px 16px 96px;
-  background: #ffffff;
+  background: var(--fundo);
 }
 
 .perfil-pet-titulo {
   margin: 0;
   font-size: 22px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .perfil-pet-erro {
   margin: 0;
-  color: #d43939;
+  color: var(--erro);
   font-size: 14px;
   font-weight: 600;
 }
@@ -33,9 +33,9 @@
   gap: 12px;
   padding: 20px 16px 8px;
   text-align: center;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 16px;
-  background: #faf6ff;
+  background: var(--superficie);
 }
 
 /* Lápis no canto de cima, à direita do card */
@@ -52,15 +52,15 @@
   padding: 0;
   border: none;
   border-radius: 8px;
-  background: #e6e6ec; /* cinza um pouco mais escuro que o fundo do card */
-  color: #5f5f6e; /* cinza que dá para ver bem */
+  background: var(--cinza-fundo); /* cinza um pouco mais escuro que o fundo do card */
+  color: var(--cinza-texto); /* cinza que dá para ver bem */
   font-size: 16px;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .perfil-pet-editar:hover {
-  background: #d9d9e1;
+  background: var(--cinza-fundo-2);
 }
 
 /* Foto redonda, como foto de perfil (igual à tela inicial) */
@@ -70,16 +70,16 @@
   box-sizing: border-box;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 3px solid #b77eff;
+  border: 3px solid var(--roxo-claro);
   object-fit: cover;
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 .perfil-pet-foto-vazia {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #b77eff;
+  color: var(--roxo-claro);
   font-size: 36px;
 }
 
@@ -95,14 +95,14 @@
   margin: 0;
   font-size: 18px; /* mesmo tamanho dos títulos dos cartões */
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .perfil-pet-especie {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* Sexo, Castrado, Idade...: nome à esquerda, valor à direita,
@@ -119,20 +119,20 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
-  border-top: 1px solid #e6dcf7;
+  border-top: 1px solid var(--borda);
   font-size: 14px;
 }
 
 .perfil-pet-lista dt {
   font-weight: 700;
-  color: #4a2a7a;
+  color: var(--titulo);
   white-space: nowrap;
 }
 
 .perfil-pet-lista dd {
   margin: 0;
   font-weight: 500;
-  color: #2a1f3d;
+  color: var(--texto);
   text-align: right;
 }
 
@@ -145,22 +145,22 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 16px;
-  background: #faf6ff;
+  background: var(--superficie);
 }
 
 .perfil-pet-secao-titulo {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 /* Texto simples dentro do cartão (sem uma segunda caixa) */
 .perfil-pet-vazio {
   margin: 0;
-  color: #6b5b8a;
+  color: var(--texto-2);
   font-size: 14px;
   font-weight: 600;
 }
@@ -176,14 +176,14 @@
 .perfil-pet-historico dt {
   font-size: 13px;
   font-weight: 700;
-  color: #4a2a7a;
+  color: var(--titulo);
 }
 
 .perfil-pet-historico dd {
   margin: 2px 0 0;
   font-size: 15px;
   font-weight: 500;
-  color: #2a1f3d;
+  color: var(--texto);
   white-space: pre-line; /* mantém as quebras de linha das Observações */
 }
 
@@ -213,7 +213,7 @@
 .perfil-pet-doenca-med {
   display: block;
   font-size: 14px;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* Título "Histórico clínico" clicável (abre e fecha a lista) */
@@ -226,13 +226,13 @@
   border: none;
   background: none;
   font-family: inherit;
-  color: #2a1f3d;
+  color: var(--texto);
   cursor: pointer;
 }
 
 .perfil-pet-secao-abrir svg {
   font-size: 18px;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* Destaques do topo do histórico: "Em tratamento" (lilás) e "Próximos" (branco) */
@@ -241,14 +241,14 @@
   flex-direction: column;
   gap: 10px;
   padding: 14px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--fundo);
 }
 
 .perfil-pet-destaque-cheio {
-  border-color: #f3ecff;
-  background: #f3ecff;
+  border-color: var(--superficie-2);
+  background: var(--superficie-2);
 }
 
 .perfil-pet-destaque-titulo {
@@ -258,7 +258,7 @@
   gap: 8px;
   font-size: 16px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .perfil-pet-destaque-icone {
@@ -268,14 +268,14 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
   font-size: 15px;
 }
 
 .perfil-pet-destaque-icone-claro {
-  background: #f3ecff;
-  color: #8a3ffc;
+  background: var(--superficie-2);
+  color: var(--roxo);
 }
 
 /* Cada remédio em uso, numa caixinha branca */
@@ -285,20 +285,20 @@
   gap: 2px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--fundo);
 }
 
 .perfil-pet-destaque-item strong,
 .perfil-pet-proximo-textos strong {
   font-size: 15px;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .perfil-pet-destaque-item span,
 .perfil-pet-proximo-textos span {
   font-size: 13px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* Próximos: a data num quadradinho ("12 NOV") e os textos ao lado */
@@ -313,8 +313,8 @@
   width: 48px;
   padding: 6px 0;
   border-radius: 10px;
-  background: #f3ecff;
-  color: #4a2a7a;
+  background: var(--superficie-2);
+  color: var(--titulo);
   text-align: center;
   font-size: 12px;
   font-weight: 700;
@@ -322,8 +322,8 @@
 }
 
 .perfil-pet-data-forte {
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
 }
 
 .perfil-pet-proximo-textos {

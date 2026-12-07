@@ -7,14 +7,14 @@
 .lista-opcoes .select-caixa {
   height: 44px;
   padding: 0 12px;
-  border: 1px solid #d9c4fa;
+  border: 1px solid var(--borda-lilas);
   border-radius: 12px;
   font-family: inherit;
   font-size: 15px;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .lista-opcoes .select-opcoes {
-  border-color: #d9c4fa;
+  border-color: var(--borda-lilas);
   border-radius: 12px;
 }

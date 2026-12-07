@@ -8,7 +8,7 @@
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .carrossel-lista {
@@ -47,9 +47,9 @@
   height: 96px;
   box-sizing: border-box;
   border-radius: 50%;
-  border: 3px solid #b77eff;
+  border: 3px solid var(--roxo-claro);
   object-fit: cover;
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 .carrossel-foto-vazia,
@@ -57,26 +57,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #b77eff;
+  color: var(--roxo-claro);
   font-size: 36px;
 }
 
 .carrossel-foto-adicionar {
-  border: 2px dashed #b77eff;
-  background: #faf6ff;
-  color: #8a3ffc;
+  border: 2px dashed var(--roxo-claro);
+  background: var(--superficie);
+  color: var(--roxo);
   transition: background 0.2s;
 }
 
 .carrossel-card:hover .carrossel-foto-adicionar {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 /* Enquanto os pets carregam: um card "fantasma" piscando devagar */
 
 .carrossel-carregando,
 .carrossel-nome-carregando {
-  background: #f3ecff;
+  background: var(--superficie-2);
   animation: carrossel-piscar 1.2s ease-in-out infinite;
 }
 
@@ -99,5 +99,5 @@
 .carrossel-nome {
   font-size: 14px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }

@@ -6,7 +6,7 @@
   display: flex;
   justify-content: space-around;
   padding: 8px 0 12px;
-  background: #8a3ffc;
+  background: var(--roxo);
 }
 
 .menu-inferior .menu-item {
@@ -19,7 +19,7 @@
   background: none;
   border: none;
   border-radius: 12px;
-  color: #ffffff;
+  color: var(--sobre-roxo);
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;

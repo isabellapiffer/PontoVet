@@ -5,14 +5,14 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px 16px 48px;
-  background: #ffffff;
+  background: var(--fundo);
 }
 
 .meu-perfil-titulo {
   margin: 0;
   font-size: 22px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .meu-perfil .login-form input {
@@ -20,12 +20,12 @@
 }
 
 .meu-perfil .login-form input:disabled {
-  background: #f5f2fa;
-  color: #6b5b8a;
+  background: var(--superficie-cinza);
+  color: var(--texto-2);
 }
 
 .meu-perfil-salvo {
-  color: #2e9e4a;
+  color: var(--sucesso);
   font-size: 14px;
   font-weight: 700;
 }

@@ -14,7 +14,7 @@
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .agendamentos-botao-agenda {
@@ -23,7 +23,7 @@
   border: none;
   border-radius: 12px;
   background: none;
-  color: #8a3ffc;
+  color: var(--roxo);
   font-family: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -32,15 +32,15 @@
 }
 
 .agendamentos-botao-agenda:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 .agendamentos-vazio {
   margin: 0;
   padding: 20px;
   border-radius: 16px;
-  background: #faf6ff;
-  color: #6b5b8a;
+  background: var(--superficie);
+  color: var(--texto-2);
   font-size: 15px;
   font-weight: 600;
   text-align: center;
@@ -57,9 +57,9 @@
   align-items: center;
   gap: 12px;
   padding: 14px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--fundo);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -67,7 +67,7 @@
 }
 
 .agendamentos-item:hover {
-  background: #faf6ff;
+  background: var(--superficie);
 }
 
 .agendamentos-icone {
@@ -78,8 +78,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: #f3ecff;
-  color: #8a3ffc;
+  background: var(--superficie-2);
+  color: var(--roxo);
   font-size: 22px;
 }
 
@@ -92,11 +92,11 @@
 .agendamentos-linha-1 {
   font-size: 15px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .agendamentos-linha-2 {
   font-size: 13px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }

@@ -4,13 +4,13 @@
   flex-direction: column;
   gap: 6px;
   padding-top: 12px;
-  border-top: 1px solid #f0e8fb;
+  border-top: 1px solid var(--linha);
 }
 
 .carteirinha-titulo {
   font-size: 14px;
   font-weight: 700;
-  color: #4a2a7a;
+  color: var(--titulo);
 }
 
 .carteirinha-linha {
@@ -18,9 +18,9 @@
   align-items: center;
   gap: 4px;
   padding: 8px 4px 8px 12px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 14px;
-  background: #faf6ff;
+  background: var(--superficie);
 }
 
 .carteirinha-abrir {
@@ -34,7 +34,7 @@
   background: none;
   font-family: inherit;
   text-align: left;
-  color: #2a1f3d;
+  color: var(--texto);
   cursor: pointer;
 }
 
@@ -46,8 +46,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: #f3ecff;
-  color: #8a3ffc;
+  background: var(--superficie-2);
+  color: var(--roxo);
   font-size: 20px;
 }
 
@@ -66,12 +66,12 @@
 .carteirinha-dica {
   font-size: 12px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 .carteirinha-seta {
   flex-shrink: 0;
   margin-right: 8px;
   font-size: 18px;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }

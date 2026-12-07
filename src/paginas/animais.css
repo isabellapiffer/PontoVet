@@ -33,11 +33,11 @@
   margin: 0;
   font-size: 22px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .animais-vazio {
-  color: #6B5B8A;
+  color: var(--texto-2);
   font-size: 14px;
 }
 
@@ -53,7 +53,7 @@
 
 .animais-erro-texto {
   margin: 0;
-  color: #6B5B8A;
+  color: var(--texto-2);
   font-size: 15px;
   font-weight: 600;
 }
@@ -63,10 +63,10 @@
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  border: 1px solid #8A3FFC;
+  border: 1px solid var(--roxo);
   border-radius: 12px;
-  background-color: #FFFFFF;
-  color: #8A3FFC;
+  background-color: var(--fundo);
+  color: var(--roxo);
   font-size: 15px;
   font-weight: 700;
   font-family: inherit;
@@ -74,33 +74,33 @@
 }
 
 .animais-botao-recarregar:hover {
-  background-color: #f3ecff;
+  background-color: var(--superficie-2);
 }
 
 /* Card do pet (protótipo de 04/11/2026, opção B): o formato vem do
    card-vet (mural.css); aqui só as cores, um lilás médio com borda */
 .card-pet {
-  border-color: #c9b3ef;
-  background: #e9dcff;
+  border-color: var(--borda-forte);
+  background: var(--roxo-fundo-2);
 }
 
 .card-pet:hover {
-  background: #e1cfff;
+  background: var(--roxo-fundo);
 }
 
 .card-pet .card-vet-foto {
   box-sizing: border-box;
-  border: 2px solid #ffffff;
-  background: #f3ecff;
+  border: 2px solid var(--fundo);
+  background: var(--superficie-2);
 }
 
 .card-pet .etiqueta-especialidade {
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
 }
 
 .card-pet .card-vet-local {
-  color: #4a2a7a;
+  color: var(--titulo);
 }
 
 /* Setinha dentro de um círculo branco */
@@ -112,8 +112,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #ffffff;
-  color: #8a3ffc;
+  background: var(--fundo);
+  color: var(--roxo);
   font-size: 14px;
 }
 
@@ -122,14 +122,14 @@
   box-sizing: border-box;
   padding: 12px 16px;
   font-size: 15px;
-  border: 1px solid #D9C4FA;
+  border: 1px solid var(--borda-lilas);
   border-radius: 12px;
-  color: #2A1F3D;
+  color: var(--texto);
   outline: none;
 }
 
 .select-custom input:focus {
-  border-color: #8A3FFC;
+  border-color: var(--roxo);
 }
 
 .animais-checkbox {
@@ -152,7 +152,7 @@
 }
 
 .pet-idade-titulo {
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 14px;
   font-weight: 700;
 }
@@ -167,7 +167,7 @@
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  color: #6b5b8a;
+  color: var(--texto-2);
   font-weight: 600;
 }
 
@@ -196,7 +196,7 @@
   height: 112px;
   box-sizing: border-box;
   border-radius: 50%;
-  border: 3px solid #b77eff;
+  border: 3px solid var(--roxo-claro);
 }
 
 .pet-foto-imagem {
@@ -207,18 +207,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f3ecff;
-  color: #8a3ffc;
+  background: var(--superficie-2);
+  color: var(--roxo);
   font-size: 36px;
   transition: background 0.2s;
 }
 
 .pet-foto-circulo:hover .pet-foto-vazia {
-  background: #e9dcff;
+  background: var(--roxo-fundo-2);
 }
 
 .pet-foto-texto {
-  color: #8a3ffc;
+  color: var(--roxo);
   font-size: 14px;
   font-weight: 700;
 }
@@ -229,5 +229,5 @@
   border-radius: 50%;
   object-fit: cover;
   align-self: center;
-  border: 2px solid #D9C4FA;
+  border: 2px solid var(--borda-lilas);
 }

@@ -8,7 +8,7 @@
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .lembretes-lista {
@@ -25,9 +25,9 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px 10px 10px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--fundo);
 }
 
 .lembretes-abrir {
@@ -52,8 +52,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: #f3ecff;
-  color: #8a3ffc;
+  background: var(--superficie-2);
+  color: var(--roxo);
   font-size: 22px;
 }
 
@@ -66,17 +66,17 @@
 
 .lembretes-textos strong {
   font-size: 15px;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .lembretes-textos span {
   font-size: 13px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 .lembretes-textos .lembretes-atrasado {
-  color: #c0392b;
+  color: var(--erro-2);
 }
 
 .lembretes-feito {
@@ -85,8 +85,8 @@
   padding: 0 14px;
   border: none;
   border-radius: 999px;
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;

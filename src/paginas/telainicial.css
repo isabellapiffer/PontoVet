@@ -5,5 +5,5 @@
   flex-direction: column;
   gap: 24px;
   padding: 24px 16px 96px;
-  background: #ffffff;
+  background: var(--fundo);
 }

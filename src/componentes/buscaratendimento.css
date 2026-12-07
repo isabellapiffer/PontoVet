@@ -4,14 +4,14 @@
   gap: 14px;
   padding: 20px;
   border-radius: 16px;
-  background: #8a3ffc;
+  background: var(--roxo);
 }
 
 .buscar-atendimento-titulo {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--sobre-roxo);
 }
 
 /* Parece um campo de busca, mas é um botão que abre a tela Buscar */
@@ -23,8 +23,8 @@
   padding: 0 16px;
   border: none;
   border-radius: 999px;
-  background: #ffffff;
-  color: #6b5b8a;
+  background: var(--fundo);
+  color: var(--texto-2);
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -34,11 +34,11 @@
 }
 
 .buscar-atendimento-campo:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 .buscar-atendimento-lupa {
   flex-shrink: 0;
-  color: #8a3ffc;
+  color: var(--roxo);
   font-size: 20px;
 }

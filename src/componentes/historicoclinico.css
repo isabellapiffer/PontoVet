@@ -5,7 +5,7 @@
 
 /* Cada tópico (Alergias, Cirurgias...) separado por uma linha fina */
 .topico {
-  border-bottom: 1px solid #f0e8fb;
+  border-bottom: 1px solid var(--linha);
 }
 
 .topico:last-child {
@@ -23,7 +23,7 @@
   background: none;
   font-family: inherit;
   text-align: left;
-  color: #2a1f3d;
+  color: var(--texto);
   cursor: pointer;
 }
 
@@ -37,17 +37,17 @@
   margin-top: 2px;
   font-size: 13px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 .topico-resumo-vazio {
-  color: #9a8cb5;
+  color: var(--texto-4);
 }
 
 .topico-titulo svg {
   flex-shrink: 0;
   font-size: 18px;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 .topico-corpo {
@@ -61,14 +61,14 @@
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* Pergunta seguinte dentro do mesmo tópico
    (ex.: "Toma alguma medicação de uso contínuo?" em Doenças em tratamento) */
 .topico-pergunta {
   margin-top: 6px;
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 14px;
   font-weight: 700;
 }
@@ -77,11 +77,11 @@
   width: 100%;
   box-sizing: border-box;
   padding: 12px 16px;
-  border: 1px solid #d9c4fa;
+  border: 1px solid var(--borda-lilas);
   border-radius: 12px;
   font-family: inherit;
   font-size: 15px;
-  color: #2a1f3d;
+  color: var(--texto);
   resize: vertical;
 }
 
@@ -93,20 +93,20 @@
 
 .sim-nao-opcao {
   padding: 8px 20px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--fundo);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
-  color: #6b5b8a;
+  color: var(--texto-2);
   cursor: pointer;
 }
 
 .sim-nao-ativo {
-  background: #8a3ffc;
-  border-color: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  border-color: var(--roxo);
+  color: var(--sobre-roxo);
 }
 
 /* Lista com "+" e lixeira */
@@ -138,14 +138,14 @@
   border: none;
   border-radius: 10px;
   background: none;
-  color: #9a8cb5;
+  color: var(--texto-4);
   font-size: 18px;
   cursor: pointer;
 }
 
 .lista-mais-remover:hover {
-  background: #fdecec;
-  color: #c0392b;
+  background: var(--erro-fundo);
+  color: var(--erro-2);
 }
 
 .lista-mais-adicionar {
@@ -156,7 +156,7 @@
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
-  color: #8a3ffc;
+  color: var(--roxo);
   cursor: pointer;
 }
 
@@ -166,12 +166,12 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 12px;
 }
 
 .doenca-rotulo {
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 13px;
   font-weight: 700;
 }
@@ -182,11 +182,11 @@
   padding: 9px 18px;
   border: none;
   border-radius: 10px;
-  background: #8a3ffc;
+  background: var(--roxo);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--sobre-roxo);
   cursor: pointer;
 }
 
@@ -197,15 +197,15 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 12px;
-  background: #faf6ff;
+  background: var(--superficie);
 }
 
 .doenca-fechada strong {
   display: block;
   font-size: 15px;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .doenca-fechada-med {
@@ -213,7 +213,7 @@
   margin-top: 2px;
   font-size: 13px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* Mesmo lápis cinza do perfil do pet */
@@ -227,14 +227,14 @@
   padding: 0;
   border: none;
   border-radius: 8px;
-  background: #e6e6ec;
-  color: #5f5f6e;
+  background: var(--cinza-fundo);
+  color: var(--cinza-texto);
   font-size: 16px;
   cursor: pointer;
 }
 
 .doenca-alterar:hover {
-  background: #d9d9e1;
+  background: var(--cinza-fundo-2);
 }
 
 /* Data do diagnóstico: rótulo em cima, campo curto embaixo

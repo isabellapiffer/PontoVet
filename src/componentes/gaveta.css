@@ -13,8 +13,8 @@
   padding: 16px;
   border: none;
   border-radius: 12px;
-  background: #f3ecff;
-  color: #4a2a7a;
+  background: var(--superficie-2);
+  color: var(--titulo);
   font-family: inherit;
   font-size: 17px;
   font-weight: 700;

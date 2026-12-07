@@ -9,14 +9,14 @@
   background: none;
   border: none;
   border-radius: 12px;
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 24px;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .botao-seta-voltar:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 /* Topo com a seta e o título lado a lado */

@@ -8,8 +8,8 @@
   gap: 18px;
   /* espaço embaixo para a barra roxa não cobrir a lista */
   padding: 28px 20px 110px;
-  background: #ffffff;
-  color: #2a1f3d;
+  background: var(--fundo);
+  color: var(--texto);
   max-width: 560px;
   margin: 0 auto;
 }
@@ -39,21 +39,21 @@
   padding: 0;
   border: none;
   border-radius: 12px;
-  background: #f3ecff;
-  color: #8a3ffc;
+  background: var(--superficie-2);
+  color: var(--roxo);
   font-size: 22px;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .agenda-botao-mes:hover {
-  background: #e6dcf7;
+  background: var(--borda);
 }
 
 .agenda-botao-mes-ativo,
 .agenda-botao-mes-ativo:hover {
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
 }
 
 /* Linha logo acima da semana: "‹ Novembro 2026 ›" à esquerda, ícone à direita */
@@ -70,7 +70,7 @@
   margin-left: -10px;
   font-size: 15px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .agenda-seta {
@@ -78,14 +78,14 @@
   height: 44px;
   border: none;
   background: none;
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 14px;
   cursor: pointer;
   border-radius: 10px;
 }
 
 .agenda-seta:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 /* Filtro por pet */
@@ -117,8 +117,8 @@
   height: 52px;
   box-sizing: border-box;
   border-radius: 50%;
-  border: 2px solid #e6dcf7;
-  background: #f3ecff;
+  border: 2px solid var(--borda);
+  background: var(--superficie-2);
   object-fit: cover;
 }
 
@@ -126,26 +126,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 13px;
   font-weight: 700;
 }
 
 .agenda-todos-ativo {
-  border-color: #8a3ffc;
-  background: #8a3ffc;
-  color: #ffffff;
+  border-color: var(--roxo);
+  background: var(--roxo);
+  color: var(--sobre-roxo);
 }
 
 .agenda-filtro-foto-ativa {
-  border: 3px solid #8a3ffc;
+  border: 3px solid var(--roxo);
 }
 
 .agenda-filtro-nome {
   max-width: 68px;
   font-size: 12px;
   font-weight: 700;
-  color: #6b5b8a;
+  color: var(--texto-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -156,7 +156,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #b77eff;
+  color: var(--roxo-claro);
 }
 
 /* Semana ou mês */
@@ -165,7 +165,7 @@
   flex-direction: column;
   padding: 12px 8px;
   border-radius: 18px;
-  background: #faf6ff;
+  background: var(--superficie);
 }
 
 .agenda-grade {
@@ -189,18 +189,18 @@
   border-radius: 14px;
   background: none;
   font-family: inherit;
-  color: #2a1f3d;
+  color: var(--texto);
   cursor: pointer;
 }
 
 .agenda-dia:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 .agenda-dia-letra {
   font-size: 12px;
   font-weight: 700;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 .agenda-dia-numero {
@@ -210,17 +210,17 @@
 
 /* Hoje (quando não está escolhido): número roxo */
 .agenda-dia-hoje .agenda-dia-numero {
-  color: #8a3ffc;
+  color: var(--roxo);
 }
 
 .agenda-dia-escolhido,
 .agenda-dia-escolhido:hover {
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
 }
 
 .agenda-dia-escolhido .agenda-dia-letra {
-  color: #ffffff;
+  color: var(--sobre-roxo);
 }
 
 /* Bolinha embaixo do dia que tem compromisso */
@@ -232,11 +232,11 @@
 }
 
 .agenda-bolinha-ativa {
-  background: #8a3ffc;
+  background: var(--roxo);
 }
 
 .agenda-dia-escolhido .agenda-bolinha-ativa {
-  background: #ffffff;
+  background: var(--fundo);
 }
 
 
@@ -257,7 +257,7 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 .agenda-item {
@@ -266,15 +266,15 @@
   gap: 12px;
   padding: 14px;
   border-radius: 16px;
-  border: 1px solid #e6dcf7;
-  background: #ffffff;
+  border: 1px solid var(--borda);
+  background: var(--fundo);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
 }
 
 .agenda-item:hover {
-  background: #faf6ff;
+  background: var(--superficie);
 }
 
 .agenda-item-icone {
@@ -285,15 +285,15 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: #f3ecff;
-  color: #8a3ffc;
+  background: var(--superficie-2);
+  color: var(--roxo);
   font-size: 18px;
 }
 
 /* Compromisso (consulta, exame, vacina agendada): ícone roxo forte */
 .agenda-item-icone-forte {
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
 }
 
 .agenda-item-hora {
@@ -301,7 +301,7 @@
   flex-shrink: 0;
   font-size: 14px;
   font-weight: 700;
-  color: #4a2a7a;
+  color: var(--titulo);
 }
 
 /* Próximos agendamentos: data ("30/11") com a hora embaixo, à direita */
@@ -314,7 +314,7 @@
 
 .agenda-item-quando small {
   font-size: 12px;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* Botão redondo "+" fixo, acima da barra roxa */
@@ -327,15 +327,15 @@
   height: 60px;
   border-radius: 50%;
   border: none;
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
   font-size: 24px;
   box-shadow: 0 6px 16px rgba(74, 42, 122, 0.35);
   cursor: pointer;
 }
 
 .agenda-botao-adicionar:hover {
-  background: #7a2ff0;
+  background: var(--roxo-hover);
 }
 
 .agenda-item-textos {
@@ -348,13 +348,13 @@
 .agenda-item-titulo {
   font-size: 15px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .agenda-item-tipo {
   font-size: 13px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* Gaveta de detalhes (sobe de baixo) */
@@ -377,7 +377,7 @@
   gap: 8px;
   padding: 12px 20px 28px;
   border-radius: 24px 24px 0 0;
-  background: #ffffff;
+  background: var(--fundo);
 }
 
 .agenda-gaveta-alca {
@@ -385,7 +385,7 @@
   width: 40px;
   height: 5px;
   border-radius: 999px;
-  background: #e6dcf7;
+  background: var(--borda);
 }
 
 .agenda-gaveta-topo {
@@ -398,7 +398,7 @@
 .agenda-gaveta-tipo {
   font-size: 13px;
   font-weight: 700;
-  color: #8a3ffc;
+  color: var(--roxo);
 }
 
 .agenda-gaveta-titulo {
@@ -414,13 +414,13 @@
   border: none;
   border-radius: 12px;
   background: none;
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 22px;
   cursor: pointer;
 }
 
 .agenda-gaveta-fechar:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 /* Lápis e X lado a lado no topo da gaveta */
@@ -444,20 +444,20 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 0;
-  border-bottom: 1px solid #f0e8fb;
+  border-bottom: 1px solid var(--linha);
 }
 
 .agenda-gaveta-dados dt {
   font-size: 13px;
   font-weight: 700;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 .agenda-gaveta-dados dd {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .agenda-gaveta-pet {
@@ -471,7 +471,7 @@
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
-  background: #f3ecff;
+  background: var(--superficie-2);
   font-size: 13px;
 }
 
@@ -479,7 +479,7 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #b3261e;
+  color: var(--erro-3);
 }
 
 .agenda-gaveta-botao {
@@ -487,8 +487,8 @@
   min-height: 48px;
   border-radius: 999px;
   border: none;
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
@@ -496,14 +496,14 @@
 }
 
 .agenda-gaveta-botao:disabled {
-  background: #c9a6ff;
+  background: var(--roxo-medio);
   cursor: not-allowed;
 }
 
 .agenda-gaveta-botao-contorno {
-  border: 2px solid #8a3ffc;
-  background: #ffffff;
-  color: #4a2a7a;
+  border: 2px solid var(--roxo);
+  background: var(--fundo);
+  color: var(--titulo);
 }
 
 /* Horários do preparo no detalhe do exame: "Jejum a partir de 01:00 · Dar Luftal às 08:00" */
@@ -511,7 +511,7 @@
   display: block;
   margin-top: 4px;
   font-size: 13px;
-  color: #8a3ffc;
+  color: var(--roxo);
 }
 
 /* Aviso "Salvo no histórico do Thor · Ver", acima do menu de baixo */
@@ -530,8 +530,8 @@
   gap: 12px;
   padding: 12px 12px 12px 16px;
   border-radius: 14px;
-  background: #2a1f3d;
-  color: #ffffff;
+  background: var(--fundo-escuro);
+  color: var(--sobre-roxo);
   font-size: 14px;
   font-weight: 700;
 }
@@ -541,8 +541,8 @@
   padding: 0 14px;
   border: none;
   border-radius: 999px;
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;

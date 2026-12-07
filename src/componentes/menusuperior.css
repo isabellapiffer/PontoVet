@@ -12,10 +12,10 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 2px solid #b77eff;
+  border: 2px solid var(--roxo-claro);
   border-radius: 50%;
-  background: #f3ecff;
-  color: #8a3ffc;
+  background: var(--superficie-2);
+  color: var(--roxo);
   font-size: 24px;
   cursor: pointer;
 }
@@ -39,14 +39,14 @@
   background: none;
   border: none;
   border-radius: 12px;
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 28px;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .menu-superior-sanduiche:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 /* A caixinha que abre embaixo do sanduíche */
@@ -65,9 +65,9 @@
   display: flex;
   flex-direction: column;
   padding: 6px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--fundo);
   box-shadow: 0 8px 24px rgba(42, 31, 61, 0.15);
 }
 
@@ -80,7 +80,7 @@
   border: none;
   border-radius: 12px;
   background: none;
-  color: #2a1f3d;
+  color: var(--texto);
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -91,18 +91,18 @@
 
 .menu-superior-opcao svg {
   flex-shrink: 0;
-  color: #8a3ffc;
+  color: var(--roxo);
   font-size: 20px;
 }
 
 .menu-superior-opcao:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 /* "Sair da conta" separado das outras opções por uma linha */
 .menu-superior-sair {
   margin-top: 4px;
-  border-top: 1px solid #e6dcf7;
+  border-top: 1px solid var(--borda);
   border-radius: 0 0 12px 12px;
 }
 
@@ -110,7 +110,7 @@
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .menu-superior-endereco {
@@ -121,7 +121,7 @@
   padding: 0;
   background: none;
   border: none;
-  color: #6b5b8a;
+  color: var(--texto-2);
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -137,14 +137,14 @@
 
 .menu-superior-pino {
   flex-shrink: 0;
-  color: #8a3ffc;
+  color: var(--roxo);
   font-size: 16px;
 }
 
 .menu-superior-erro {
   margin: 0;
   font-size: 12px;
-  color: #c0392b;
+  color: var(--erro-2);
 }
 
 /* Foto do tutor dentro do círculo do topo */

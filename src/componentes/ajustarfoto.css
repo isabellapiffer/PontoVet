@@ -18,21 +18,21 @@
   gap: 12px;
   padding: 20px 16px;
   border-radius: 24px;
-  background: #ffffff;
+  background: var(--fundo);
 }
 
 .ajustar-titulo {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .ajustar-dica {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #6b5b8a;
+  color: var(--texto-2);
 }
 
 /* A biblioteca precisa de uma caixa com altura definida e position: relative */
@@ -42,20 +42,20 @@
   height: 300px;
   border-radius: 16px;
   overflow: hidden;
-  background: #2a1f3d;
+  background: var(--fundo-escuro);
 }
 
 .ajustar-zoom {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #6b5b8a;
+  color: var(--texto-2);
   font-size: 20px;
 }
 
 .ajustar-zoom input {
   flex: 1;
-  accent-color: #8a3ffc;
+  accent-color: var(--roxo);
 }
 
 .ajustar-botoes {
@@ -75,13 +75,13 @@
 }
 
 .ajustar-cancelar {
-  border: 1px solid #e6dcf7;
-  background: #ffffff;
-  color: #4a2a7a;
+  border: 1px solid var(--borda);
+  background: var(--fundo);
+  color: var(--titulo);
 }
 
 .ajustar-usar {
   border: none;
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
 }

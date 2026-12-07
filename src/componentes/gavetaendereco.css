@@ -16,7 +16,7 @@
   gap: 14px;
   padding: 12px 16px 24px;
   border-radius: 24px 24px 0 0;
-  background: #ffffff;
+  background: var(--fundo);
   animation: gaveta-subir 0.25s ease-out;
 }
 
@@ -34,7 +34,7 @@
   width: 40px;
   height: 5px;
   border-radius: 999px;
-  background: #e6dcf7;
+  background: var(--borda);
 }
 
 .gaveta-topo {
@@ -47,7 +47,7 @@
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .gaveta-fechar {
@@ -60,13 +60,13 @@
   border: none;
   border-radius: 12px;
   background: none;
-  color: #4a2a7a;
+  color: var(--titulo);
   font-size: 24px;
   cursor: pointer;
 }
 
 .gaveta-fechar:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 .gaveta-localizacao {
@@ -75,10 +75,10 @@
   gap: 10px;
   min-height: 48px;
   padding: 0 16px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 12px;
-  background: #faf6ff;
-  color: #8a3ffc;
+  background: var(--superficie);
+  color: var(--roxo);
   font-family: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -88,7 +88,7 @@
 }
 
 .gaveta-localizacao:hover {
-  background: #f3ecff;
+  background: var(--superficie-2);
 }
 
 .gaveta-localizacao svg {
@@ -100,7 +100,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #2a1f3d;
+  color: var(--texto);
   font-size: 14px;
   font-weight: 700;
 }
@@ -109,16 +109,16 @@
   height: 44px;
   box-sizing: border-box;
   padding: 0 14px;
-  border: 1px solid #e6dcf7;
+  border: 1px solid var(--borda);
   border-radius: 12px;
   font-family: inherit;
   font-size: 15px;
-  color: #2a1f3d;
+  color: var(--texto);
 }
 
 .gaveta-erro {
   margin: 0;
-  color: #d43939;
+  color: var(--erro);
   font-size: 13px;
   font-weight: 600;
 }
@@ -127,8 +127,8 @@
   min-height: 48px;
   border: none;
   border-radius: 999px;
-  background: #8a3ffc;
-  color: #ffffff;
+  background: var(--roxo);
+  color: var(--sobre-roxo);
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;

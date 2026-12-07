@@ -5,6 +5,52 @@
   --cor-4: rgb(113, 201, 206);
   --cor-5: rgb(0, 97, 153);
   --cor-6: rgb(138, 207, 248);
+
+  /* Cores do app. Os arquivos .css usam estes nomes (ex.: color: var(--texto))
+     em vez da cor escrita direto. Assim, para o tema escuro, basta trocar os
+     valores aqui. */
+  /* Roxos da marca */
+  --roxo: #8a3ffc;
+  --roxo-hover: #7a2ff0;
+  --roxo-claro: #b77eff;
+  --roxo-medio: #c9a6ff;
+  --roxo-fundo: #e1cfff;
+  --roxo-fundo-2: #e9dcff;
+  /* Fundos */
+  --fundo: #ffffff;
+  --fundo-escuro: #2a1f3d; /* aviso da Agenda e área de ajustar a foto */
+  --superficie: #faf6ff;
+  --superficie-2: #f3ecff;
+  --superficie-roxa: #f0e8ff;
+  --superficie-cinza: #f5f2fa;
+  --cinza-fundo: #e6e6ec;
+  --cinza-fundo-2: #d9d9e1;
+  /* Bordas e linhas */
+  --borda: #e6dcf7;
+  --borda-lilas: #d9c4fa;
+  --borda-forte: #c9b3ef;
+  --linha: #f0e8fb;
+  --cinza-linha: #e5e5e5;
+  /* Textos */
+  --texto: #2a1f3d;
+  --texto-2: #6b5b8a;
+  --texto-3: #9b8cc4;
+  --texto-4: #9a8cb5;
+  --texto-escuro: #4a3d63;
+  --titulo: #4a2a7a;
+  --sobre-roxo: #ffffff; /* texto em cima do roxo */
+  --cinza-texto: #5f5f6e;
+  --cinza-texto-2: #777;
+  --cinza-escuro: #333;
+  /* Avisos */
+  --erro: #d43939;
+  --erro-2: #c0392b;
+  --erro-3: #b3261e;
+  --erro-borda: #e0a9a5;
+  --erro-fundo: #fdecec;
+  --sucesso: #2e9e4a;
+  --peso-desce: #c2410c; /* laranja: o peso do pet desceu */
+
   /* Listas, calendários e caixinhas do navegador sempre no modo claro,
      mesmo com o computador no modo escuro */
   color-scheme: light;
@@ -30,14 +76,14 @@ body {
    e uma sombra leve. No celular nada disso vale. */
 @media (min-width: 600px) {
   body {
-    background: #f3ecff;
+    background: var(--superficie-2);
   }
 
   #root {
     max-width: 480px;
     min-height: 100vh;
     margin: 0 auto;
-    background: #ffffff;
+    background: var(--fundo);
     box-shadow: 0 0 24px rgba(42, 31, 61, 0.18);
   }
 
@@ -79,13 +125,13 @@ body {
 /* Asterisco dos campos obrigatórios: discreto, ao lado da pergunta.
    Fica aqui (CSS do app todo) porque aparece no cadastro do pet e nas telas de conta */
 .obrigatorio {
-  color: #b77eff;
+  color: var(--roxo-claro);
   font-weight: 600;
 }
 
 .obrigatorio-legenda {
   margin: 0;
-  color: #6b5b8a;
+  color: var(--texto-2);
   font-size: 13px;
   font-weight: 600;
 }

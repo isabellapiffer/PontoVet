@@ -14,18 +14,18 @@
 .campo-data-hoje {
   flex-shrink: 0;
   padding: 8px 12px;
-  border: 1px solid #d9c4fa;
+  border: 1px solid var(--borda-lilas);
   border-radius: 10px;
-  background: #f3ecff;
+  background: var(--superficie-2);
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  color: #8a3ffc;
+  color: var(--roxo);
   cursor: pointer;
 }
 
 .campo-data-hoje:hover {
-  background: #e9dcff;
+  background: var(--roxo-fundo-2);
 }
 
 .campo-data-hoje:disabled {

@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #4A2A7A;
+  color: var(--titulo);
   font-weight: 700;
   font-size: 14px;
 }
@@ -34,17 +34,17 @@
 .login-form input {
   padding: 12px 16px;
   font-size: 15px;
-  border: 1px solid #D9C4FA;
+  border: 1px solid var(--borda-lilas);
   border-radius: 12px;
-  color: #2A1F3D;
+  color: var(--texto);
 }
 
 .login-form input.campo-valido {
-  border-color: #2E9E4A;
+  border-color: var(--sucesso);
 }
 
 .login-form input.campo-invalido {
-  border-color: #D43939;
+  border-color: var(--erro);
 }
 
 .login-form .botao-login {
@@ -53,7 +53,7 @@
 }
 
 .link-esqueceu {
-  color: #8A3FFC;
+  color: var(--roxo);
   font-size: 13px;
   text-align: center;
   cursor: pointer;
@@ -66,8 +66,8 @@
 
 .botao-criar-conta {
   background-color: transparent;
-  color: #8A3FFC;
-  border: 2px solid #8A3FFC;
+  color: var(--roxo);
+  border: 2px solid var(--roxo);
   padding: 14px;
   font-size: 15px;
   font-weight: 700;
@@ -84,8 +84,8 @@
 }
 
 .login-opcoes button {
-  background-color: #8A3FFC;
-  color: white;
+  background-color: var(--roxo);
+  color: var(--sobre-roxo);
   border: none;
   padding: 14px;
   font-size: 15px;
@@ -100,9 +100,9 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background-color: white;
-  color: #2A1F3D;
-  border: 1px solid #D9C4FA;
+  background-color: var(--fundo);
+  color: var(--texto);
+  border: 1px solid var(--borda-lilas);
   padding: 14px;
   font-size: 15px;
   font-weight: 700;
@@ -113,7 +113,7 @@
 
 .divisor-ou {
   text-align: center;
-  color: #6B5B8A;
+  color: var(--texto-2);
   font-size: 13px;
 }
 
@@ -123,16 +123,16 @@
   max-width: 400px;
   box-sizing: border-box;
   padding: 24px 20px;
-  background-color: white;
-  border: 1px solid #D9C4FA;
+  background-color: var(--fundo);
+  border: 1px solid var(--borda-lilas);
   border-radius: 16px;
   text-align: center;
-  color: #2A1F3D;
+  color: var(--texto);
 }
 
 .conta-criada h2 {
   margin: 0 0 12px;
-  color: #8A3FFC;
+  color: var(--roxo);
 }
 
 .conta-criada p {
@@ -141,24 +141,24 @@
 }
 
 .conta-criada strong {
-  color: #4A2A7A;
+  color: var(--titulo);
   word-break: break-all;
 }
 
 .conta-criada .conta-criada-spam {
   margin-top: 14px;
   font-size: 14px;
-  color: #6B5B8A;
+  color: var(--texto-2);
 }
 
 .dica-campo {
-  color: #6B5B8A;
+  color: var(--texto-2);
   font-size: 12px;
   font-weight: 500;
 }
 
 .aviso-cpf {
-  color: #D43939;
+  color: var(--erro);
   font-size: 12px;
   font-weight: 500;
 }
@@ -178,7 +178,7 @@
   right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #6B5B8A;
+  color: var(--texto-2);
   cursor: pointer;
 }
 
@@ -189,13 +189,13 @@
 }
 
 .requisito-ok {
-  color: #2E9E4A;
+  color: var(--sucesso);
   font-size: 12px;
   font-weight: 500;
 }
 
 .requisito-erro {
-  color: #D43939;
+  color: var(--erro);
   font-size: 12px;
   font-weight: 500;
 }
@@ -204,7 +204,7 @@
   width: 100%;
   margin: 8px 0 -4px;
   padding-top: 12px;
-  border-top: 1px solid #D9C4FA;
-  color: #8A3FFC;
+  border-top: 1px solid var(--borda-lilas);
+  color: var(--roxo);
   font-size: 15px;
 }
