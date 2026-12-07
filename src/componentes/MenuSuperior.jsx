@@ -6,7 +6,6 @@ import {
   IoChevronDown,
   IoMenu,
   IoPersonOutline,
-  IoSettingsOutline,
   IoLogOutOutline,
   IoDownloadOutline,
 } from "react-icons/io5";
@@ -131,10 +130,6 @@ export default function MenuSuperior({ nome, endereco, foto }) {
                 <span>Instalar App</span>
               </button>
             )}
-            <button className="menu-superior-opcao">
-              <IoSettingsOutline />
-              <span>Configurações</span>
-            </button>
             <button
               className="menu-superior-opcao menu-superior-sair"
               onClick={sairDaConta}
